@@ -229,12 +229,22 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
 
 
 async function generatePdfFromHtml(htmlContent) {
-    const browser = await puppeteer.launch({ headless: "shell" })
+    const browser = await puppeteer.launch({
+        headless: "shell",
+        args: [
+            "--no-sandbox",
+            "--disable-setuid-sandbox",
+            "--disable-dev-shm-usage"
+        ]
+    })
     try {
         const page = await browser.newPage()
-        await page.setContent(htmlContent, { waitUntil: "networkidle0" })
+        await page.setContent(htmlContent, {
+            waitUntil: "domcontentloaded",
+            timeout: 15000
+        })
 
-        return await page.pdf({
+        const pdf = await page.pdf({
             format: "A4",
             margin: {
                 top: "20mm",
@@ -243,6 +253,7 @@ async function generatePdfFromHtml(htmlContent) {
                 right: "15mm"
             }
         })
+        return Buffer.from(pdf)
     } finally {
         await browser.close()
     }
@@ -272,8 +283,7 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
             responseSchema: zodToJsonSchema(resumePdfSchema),
         })
 
-
-    const jsonContent = JSON.parse(response.text)
+    const jsonContent = resumePdfSchema.parse(JSON.parse(response.text))
 
     const pdfBuffer = await generatePdfFromHtml(jsonContent.html)
 
