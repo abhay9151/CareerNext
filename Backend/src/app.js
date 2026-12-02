@@ -4,21 +4,24 @@ const cors = require("cors")
 const multer = require("multer")
 
 const app = express()
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    ...(process.env.FRONTEND_URL || "")
+        .split(",")
+        .map(origin => origin.trim())
+        .filter(Boolean)
+]
 
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
     origin(origin, callback) {
-        const allowedOrigins = [
-            "http://localhost:5173",
-            "http://127.0.0.1:5173"
-        ]
-
         if (!origin || allowedOrigins.includes(origin)) {
             return callback(null, true)
         }
 
-        callback(new Error("Not allowed by CORS"))
+        callback(new Error("Origin is not allowed by CORS"))
     },
     credentials: true
 }))

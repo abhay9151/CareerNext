@@ -1,9 +1,10 @@
 import axios from "axios";
 
-const backendHost = window.location.hostname
+const apiBaseUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, "")
+    || `${window.location.protocol}//${window.location.hostname}:3000`
 
 const api = axios.create({
-    baseURL: `http://${backendHost}:3000`,
+    baseURL: apiBaseUrl,
     withCredentials: true,
     timeout: 300000,
 })
