@@ -1,65 +1,37 @@
-import axios from "axios"
+import api from "../../../services/api"
 
-const apiBaseUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, "")
-    || `${window.location.protocol}//${window.location.hostname}:3000`
-
-const api = axios.create({
-    baseURL: apiBaseUrl,
-    withCredentials: true
-})
+function throwApiError(error, fallbackMessage) {
+    throw new Error(error.response?.data?.message || fallbackMessage, { cause: error })
+}
 
 export async function register({ username, email, password }) {
-
     try {
-        const response = await api.post('/api/auth/register', {
-            username, email, password
-        })
-
+        const response = await api.post("/api/auth/register", { username, email, password })
         return response.data
-
-    } catch (err) {
-
-        console.log(err)
-
+    } catch (error) {
+        throwApiError(error, "Unable to register")
     }
-
 }
 
 export async function login({ email, password }) {
-
     try {
-
-        const response = await api.post("/api/auth/login", {
-            email, password
-        })
-
+        const response = await api.post("/api/auth/login", { email, password })
         return response.data
-
-    } catch (err) {
-        throw new Error(err.response?.data?.message || "Unable to register")
+    } catch (error) {
+        throwApiError(error, "Unable to login")
     }
-
 }
 
 export async function logout() {
     try {
         const response = await api.get("/api/auth/logout")
         return response.data
-    } catch (err) {
-        throw new Error(err.response?.data?.message || "Unable to logout")
+    } catch (error) {
+        throwApiError(error, "Unable to logout")
     }
 }
 
 export async function getMe() {
-
-    try {
-
-        const response = await api.get("/api/auth/get-me")
-
-        return response.data
-
-    } catch (err) {
-        throw new Error(err.response?.data?.message || "Unable to login")
-    }
-
+    const response = await api.get("/api/auth/get-me")
+    return response.data
 }

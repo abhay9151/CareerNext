@@ -1,13 +1,4 @@
-import axios from "axios";
-
-const apiBaseUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, "")
-    || `${window.location.protocol}//${window.location.hostname}:3000`
-
-const api = axios.create({
-    baseURL: apiBaseUrl,
-    withCredentials: true,
-    timeout: 300000,
-})
+import api from "../../../services/api"
 
 
 /**
@@ -26,6 +17,7 @@ export const generateInterviewReport = async ({ jobDescription, selfDescription,
         headers: {
             "Content-Type": "multipart/form-data"
         },
+        timeout: 300000,
         signal
     })
 
@@ -38,7 +30,9 @@ export const generateInterviewReport = async ({ jobDescription, selfDescription,
  * @description Service to get interview report by interviewId.
  */
 export const getInterviewReportById = async (interviewId) => {
-    const response = await api.get(`/api/interview/report/${interviewId}`)
+    const response = await api.get(`/api/interview/report/${interviewId}`, {
+        timeout: 300000
+    })
 
     return response.data
 }
@@ -48,7 +42,9 @@ export const getInterviewReportById = async (interviewId) => {
  * @description Service to get all interview reports of logged in user.
  */
 export const getAllInterviewReports = async () => {
-    const response = await api.get("/api/interview/")
+    const response = await api.get("/api/interview/", {
+        timeout: 300000
+    })
 
     return response.data
 }
@@ -60,7 +56,8 @@ export const getAllInterviewReports = async () => {
 export const generateResumePdf = async ({ interviewReportId }) => {
     try {
         const response = await api.post(`/api/interview/resume/pdf/${interviewReportId}`, null, {
-            responseType: "blob"
+            responseType: "blob",
+            timeout: 300000
         })
 
         return response.data

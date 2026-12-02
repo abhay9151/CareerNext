@@ -5,16 +5,12 @@ const cors = require("cors")
 const multer = require("multer")
 
 const app = express()
+app.set("trust proxy", 1)
 
-const allowedOrigins = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://careernext-frontend.onrender.com",
-    ...(process.env.FRONTEND_URL || "")
-        .split(",")
-        .map(origin => origin.trim())
-        .filter(Boolean)
-]
+const allowedOrigins = [process.env.CLIENT_URL]
+if (process.env.NODE_ENV !== "production") {
+    allowedOrigins.push("http://localhost:5173", "http://127.0.0.1:5173")
+}
 
 app.use(cors({
     origin(origin, callback) {
@@ -39,6 +35,10 @@ app.get("/", (req, res) => {
     res.send("CareerNext AI Backend is Running Successfully!")
 })
 
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ status: "ok" })
+})
+
 app.use("/api/auth", authRouter)
 app.use("/api/interview", interviewRouter)
 
@@ -57,9 +57,14 @@ app.use((error, req, res, next) => {
     }
 
     console.error(error)
+    const statusCode = error.statusCode || error.status || 500
+    const message = statusCode >= 500 && process.env.NODE_ENV === "production"
+        ? "Internal server error"
+        : error.message || "Internal server error"
 
-    res.status(error.statusCode || 500).json({
-        message: error.message || "Internal server error"
+    res.status(statusCode).json({
+        success: false,
+        message
     })
 })
 
