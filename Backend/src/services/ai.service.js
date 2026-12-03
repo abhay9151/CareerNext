@@ -1,6 +1,9 @@
 const { GoogleGenAI } = require("@google/genai")
 const { z } = require("zod")
 const { zodToJsonSchema } = require("zod-to-json-schema")
+const path = require("node:path")
+
+process.env.PUPPETEER_CACHE_DIR ||= path.resolve(__dirname, "../../node_modules/.cache/puppeteer")
 const puppeteer = require("puppeteer")
 
 const ai = new GoogleGenAI({
