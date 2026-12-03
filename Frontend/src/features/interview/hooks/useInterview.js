@@ -48,18 +48,10 @@ export const useInterview = () => {
         }
     }, [setLoading, setReports])
 
-    const getResumePdf = useCallback(async (interviewReportId) => {
+    const getResumePdf = useCallback(async (interviewReportId, { signal } = {}) => {
         setLoading(true)
         try {
-            const response = await generateResumePdf({ interviewReportId })
-            const url = window.URL.createObjectURL(response)
-            const link = document.createElement("a")
-            link.href = url
-            link.setAttribute("download", `resume_${interviewReportId}.pdf`)
-            document.body.appendChild(link)
-            link.click()
-            link.remove()
-            window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
+            return await generateResumePdf({ interviewReportId, signal })
         } finally {
             setLoading(false)
         }

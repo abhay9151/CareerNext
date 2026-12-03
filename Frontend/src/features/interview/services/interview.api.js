@@ -53,11 +53,12 @@ export const getAllInterviewReports = async () => {
 /**
  * @description Service to generate resume pdf based on user self description, resume content and job description.
  */
-export const generateResumePdf = async ({ interviewReportId }) => {
+export const generateResumePdf = async ({ interviewReportId, signal }) => {
     try {
         const response = await api.post(`/api/interview/resume/pdf/${interviewReportId}`, null, {
             responseType: "blob",
-            timeout: 300000
+            timeout: 300000,
+            signal
         })
 
         return response.data
