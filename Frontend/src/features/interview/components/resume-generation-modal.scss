@@ -11,7 +11,7 @@ $modal-success: #3fb950;
     inset: 0;
     display: grid;
     place-items: center;
-    padding: 1.25rem;
+    padding: clamp(0.5rem, 3vw, 1.25rem);
     background: rgba(5, 7, 12, 0.76);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -19,9 +19,11 @@ $modal-success: #3fb950;
 
 .resume-modal {
     position: relative;
-    width: min(100%, 520px);
+    width: min(100%, 32.5rem);
     max-height: min(92vh, 760px);
+    max-height: min(92dvh, 760px);
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 2rem;
     border: 1px solid $modal-border;
     border-radius: 1.1rem;
@@ -374,7 +376,7 @@ $modal-success: #3fb950;
 
 @media (max-width: 540px) {
     .resume-modal {
-        padding: 1.4rem 1.15rem;
+        padding: 1.25rem 1rem;
 
         &__header h2 {
             font-size: 1.15rem;
@@ -392,7 +394,47 @@ $modal-success: #3fb950;
         &__tip {
             text-align: left;
         }
+
+        &__actions {
+            flex-wrap: wrap;
+        }
+
+        &__actions .resume-modal__button {
+            flex: 1 1 120px;
+        }
     }
+}
+
+@media (max-height: 600px) {
+    .resume-modal {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+
+        &__visual {
+            width: 76px;
+            height: 76px;
+            margin-bottom: 0.75rem;
+        }
+
+        &__scan-line {
+            top: 12px;
+            animation-name: resume-scan-short;
+        }
+
+        &__header {
+            margin-bottom: 1rem;
+        }
+
+        &__steps {
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+@keyframes resume-scan-short {
+    0%, 100% { transform: translateY(0); opacity: 0.45; }
+    50% { transform: translateY(42px); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

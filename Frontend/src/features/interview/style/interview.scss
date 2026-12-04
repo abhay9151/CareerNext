@@ -637,3 +637,153 @@ $severity-low: #3fb950;
         }
     }
 }
+
+@media (max-width: 1100px) {
+    .interview-page {
+        padding: 1rem;
+    }
+
+    .interview-nav {
+        width: 190px;
+    }
+
+    .interview-sidebar {
+        width: 210px;
+        padding: 1.5rem 1rem;
+    }
+
+    .interview-content {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .interview-layout {
+        flex-direction: column;
+    }
+
+    .interview-divider {
+        display: none;
+    }
+
+    .interview-nav {
+        width: 100%;
+        padding: 1rem;
+        border-bottom: 1px solid $border-color;
+
+        .nav-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        &__label {
+            flex-basis: 100%;
+        }
+
+        &__item {
+            flex: 1 1 180px;
+            width: auto;
+        }
+    }
+
+    .interview-nav > .button {
+        align-self: flex-start;
+        margin-top: 0.75rem;
+    }
+
+    .interview-content {
+        max-height: none;
+        padding: 1.5rem;
+    }
+
+    .interview-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        width: 100%;
+        padding: 1.25rem 1.5rem;
+        border-top: 1px solid $border-color;
+
+        .sidebar-divider {
+            display: none;
+        }
+
+        .skill-gaps {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .interview-page {
+        padding: 0.5rem;
+    }
+
+    .interview-layout {
+        border-radius: 0.7rem;
+    }
+
+    .interview-nav {
+        padding: 0.75rem;
+
+        &__label {
+            padding: 0 0.25rem;
+        }
+
+        &__item {
+            flex-basis: calc(50% - 0.35rem);
+            padding: 0.6rem 0.5rem;
+            font-size: 0.78rem;
+        }
+    }
+
+    .interview-content {
+        padding: 1rem 0.75rem 1.5rem;
+    }
+
+    .content-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .interview-sidebar {
+        gap: 1rem;
+        padding: 1rem 0.75rem;
+    }
+
+    .gap-overview {
+        gap: 0.5rem;
+
+        &__metric {
+            padding: 0.75rem;
+
+            strong {
+                font-size: 1.25rem;
+            }
+        }
+    }
+
+    .q-card__header {
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    .q-card__body {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    .roadmap-day {
+        padding-left: 2.75rem;
+
+        &::before {
+            left: 16px;
+        }
+    }
+
+    .roadmap-list::before {
+        left: 23px;
+    }
+}
